@@ -1,14 +1,15 @@
 # Shared Dockerfile layout of the vibes projects: keep it in sync across them.
 
-# Corepack runs pnpm (version from package.json `packageManager`); install it fresh rather than relying on the bundled one.
-FROM node:24-bookworm-slim AS node
-RUN npm install -g corepack && corepack enable
-ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-WORKDIR /app
+ARG NODE_IMAGE=node:24-bookworm-slim
 
 # Runs natively on the runner: the output is platform-independent JS, and vite's
 # native binaries crash with SIGILL (exit 132) under QEMU arm64 emulation.
-FROM --platform=$BUILDPLATFORM node AS build
+# --platform must be on an image, not a stage: a stage reference keeps the target platform.
+FROM --platform=$BUILDPLATFORM ${NODE_IMAGE} AS build
+# Corepack runs pnpm (version from package.json `packageManager`); install it fresh rather than relying on the bundled one.
+RUN npm install -g corepack && corepack enable
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc* ./
 RUN pnpm install --frozen-lockfile
 COPY . .
@@ -17,11 +18,14 @@ RUN DATABASE_URL=:memory: pnpm build
 
 # Dependencies for the target platform: native packages ship per-platform binaries.
 # Only `dependencies`: adapter-node bundles everything else into the build output.
-FROM node AS deps
+FROM ${NODE_IMAGE} AS deps
+RUN npm install -g corepack && corepack enable
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc* ./
 RUN pnpm install --frozen-lockfile --prod
 
-FROM node:24-bookworm-slim
+FROM ${NODE_IMAGE}
 WORKDIR /app
 COPY --from=build /app/package.json ./
 COPY --from=deps /app/node_modules ./node_modules
@@ -35,5 +39,8 @@ ENV NODE_ENV=production \
 	DATABASE_URL=/data/local.db
 VOLUME /data
 EXPOSE 3000
+# Polls /health (src/routes/health/+server.ts); node, as the slim image has neither curl nor wget.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+	CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
 
 CMD ["node", "build"]
