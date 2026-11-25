@@ -2,18 +2,17 @@ import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
 import Database from 'better-sqlite3';
 import { mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import path from 'node:path';
 import * as schema from './schema';
 import { seed } from './seed';
 import { building } from '$app/env';
-import { DATABASE_URL } from '$app/env/private';
-
-if (!DATABASE_URL) throw new Error('DATABASE_URL is not set');
+import { DATA_DIR } from '$app/env/private';
 
 // SQLite won't create missing parent directories (e.g. ./data)
-if (DATABASE_URL !== ':memory:') mkdirSync(dirname(DATABASE_URL), { recursive: true });
+export const dataDir = path.resolve(DATA_DIR);
+if (!building) mkdirSync(dataDir, { recursive: true });
 
-const client = new Database(DATABASE_URL);
+const client = new Database(building ? ':memory:' : path.join(dataDir, 'local.db'));
 client.pragma('foreign_keys = ON');
 
 export const db = drizzle(client, { schema });
