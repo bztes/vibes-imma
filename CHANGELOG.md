@@ -1,4 +1,4 @@
-# vibes-dpc
+# @bztes/vibes-dpc
 
 ## 0.3.0
 
