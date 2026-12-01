@@ -1,5 +1,19 @@
 # @bztes/vibes-imma
 
+## 0.4.0
+
+### Minor Changes
+
+- [`c0ff83b`](https://github.com/bztes/vibes-imma/commit/c0ff83b6ec0bb18bc4d5cfbd0f35468a7f6015b8) Thanks [@bztes](https://github.com/bztes)! - Replace `DATABASE_URL` with `DATA_DIR`
+
+- [`ef88cd8`](https://github.com/bztes/vibes-imma/commit/ef88cd84d99e33664776e329ba475e77c7f4e7bc) Thanks [@bztes](https://github.com/bztes)! - Add a Docker health check
+
+- [`ba30e70`](https://github.com/bztes/vibes-imma/commit/ba30e708c1ca05cc9c04969ca77e1ae49cd02f37) Thanks [@bztes](https://github.com/bztes)! - Rename to Imma. The docker image is now `ghcr.io/bztes/vibes-imma` and the compose service is called `app`, so run `docker compose up -d --remove-orphans` once after updating `compose.yaml`
+
+### Patch Changes
+
+- [`ef88cd8`](https://github.com/bztes/vibes-imma/commit/ef88cd84d99e33664776e329ba475e77c7f4e7bc) Thanks [@bztes](https://github.com/bztes)! - Add arm64 Docker image
+
 ## 0.3.0
 
 ### Minor Changes
