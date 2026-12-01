@@ -26,8 +26,9 @@ import type {
 } from '#lib/physics/types.ts';
 
 /** localStorage key for the user's configs; they used to be stored as templates */
-const CONFIGS_KEY = 'dpc:configs';
-const LEGACY_CONFIGS_KEY = 'dpc:templates';
+const CONFIGS_KEY = 'imma:configs';
+/** keys from before the rename to Imma, oldest last */
+const LEGACY_CONFIGS_KEYS = ['dpc:configs', 'dpc:templates'];
 
 function read<T>(key: string): T | undefined {
 	try {
@@ -56,7 +57,7 @@ export const templatePath = (template?: Pick<Template, 'id' | 'local'>) =>
 export const readConfigs = (): Assembly[] =>
 	(
 		read<Partial<Assembly>[]>(CONFIGS_KEY) ??
-		read<Partial<Assembly>[]>(LEGACY_CONFIGS_KEY) ??
+		LEGACY_CONFIGS_KEYS.map((key) => read<Partial<Assembly>[]>(key)).find(Boolean) ??
 		[]
 	).map((c) => ({ keywords: [], ...c }) as Assembly);
 
@@ -269,7 +270,7 @@ export class WallModel {
 			return;
 		}
 		localStorage.removeItem(CONFIGS_KEY);
-		localStorage.removeItem(LEGACY_CONFIGS_KEY);
+		for (const key of LEGACY_CONFIGS_KEYS) localStorage.removeItem(key);
 	}
 
 	/** Stores the current build-up as a config, updating the config with `id` if given */
@@ -331,7 +332,7 @@ export class WallModel {
 		if (!this.signedIn) {
 			this.#local = configs;
 			localStorage.setItem(CONFIGS_KEY, JSON.stringify($state.snapshot(configs)));
-			localStorage.removeItem(LEGACY_CONFIGS_KEY);
+			for (const key of LEGACY_CONFIGS_KEYS) localStorage.removeItem(key);
 			return;
 		}
 		try {

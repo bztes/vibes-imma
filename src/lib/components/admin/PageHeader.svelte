@@ -11,7 +11,7 @@
 	let { title, description, actions }: Props = $props();
 </script>
 
-<svelte:head><title>{title} · Admin · Dew Point Calculator</title></svelte:head>
+<svelte:head><title>{title} · Admin · Imma</title></svelte:head>
 
 <div class="flex flex-wrap items-end justify-between gap-4">
 	<div class="min-w-0">

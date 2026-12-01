@@ -10,7 +10,7 @@
 	let { data }: PageProps = $props();
 </script>
 
-<svelte:head><title>Sign in · Dew Point Calculator</title></svelte:head>
+<svelte:head><title>Sign in · Imma</title></svelte:head>
 
 <AuthShell title="Welcome back" subtitle="Sign in to your account.">
 	<form {...signIn} class="flex flex-col gap-4">

@@ -1,5 +1,5 @@
 ---
-'@bztes/vibes-dpc': patch
+'@bztes/vibes-imma': patch
 ---
 
 Add arm64 Docker image

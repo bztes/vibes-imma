@@ -1,6 +1,6 @@
 {
-	"name": "Dew Point Calculator",
-	"short_name": "Dew Point",
+	"name": "Imma",
+	"short_name": "Imma",
 	"description": "Calculate the dew point and condensation risk inside building envelopes",
 	"start_url": "/",
 	"scope": "/",

@@ -4,7 +4,7 @@ const optional = (value: string | undefined) => (value && value.trim() ? value.t
 
 export const variables = defineEnvVars({
 	DATA_DIR: {
-		description: 'Directory where dpc stores its sqlite database (local.db).',
+		description: 'Directory where the app stores its sqlite database (local.db).',
 		schema: (value) => optional(value) ?? './data'
 	}
 });

@@ -1,5 +1,5 @@
 ---
-'@bztes/vibes-dpc': minor
+'@bztes/vibes-imma': minor
 ---
 
 Add a Docker health check

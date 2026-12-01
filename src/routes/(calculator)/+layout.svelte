@@ -18,7 +18,7 @@
 </script>
 
 <svelte:head>
-	<title>Dew Point Calculator</title>
+	<title>Imma</title>
 	<meta
 		name="description"
 		content="Calculate the dew point and condensation risk inside building envelopes"

@@ -11,7 +11,7 @@
 	let { data }: PageProps = $props();
 </script>
 
-<svelte:head><title>Create account · Dew Point Calculator</title></svelte:head>
+<svelte:head><title>Create account · Imma</title></svelte:head>
 
 <AuthShell
 	title={data.firstRun ? 'Create the admin account' : 'Create an account'}
